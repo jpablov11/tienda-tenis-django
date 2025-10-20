@@ -1,0 +1,43 @@
+{% extends 'sneakers/base.html' %}
+{% load custom_filters %}
+
+{% block title %}Carrito de Compras{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <h1>Tu Carrito</h1>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if cart_items %}
+        <div class="cart-items">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <div class="item-info">
+                    <strong>{{ item.sneaker.brand }} {{ item.sneaker.model }}</strong><br>
+                    Talla: {{ item.size }} | Cantidad: {{ item.quantity }}
+                </div>
+                <div class="item-price">
+                    ${{ item.sneaker.price|floatformat:2|multiply:item.quantity }}
+                </div>
+                <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-remove" 
+                   onclick="return confirm('¿Eliminar este artículo?');">Eliminar</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="cart-total">
+            <h3>Total: ${{ total|floatformat:2 }}</h3>
+            <a href="#" class="btn btn-primary">Proceder al pago</a>
+        </div>
+    {% else %}
+        <p class="empty-cart">Tu carrito está vacío.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="btn btn-secondary">Seguir comprando</a>
+</div>
+{% endblock %}

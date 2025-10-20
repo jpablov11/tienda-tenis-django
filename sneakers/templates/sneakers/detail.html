@@ -1,0 +1,26 @@
+{% extends 'sneakers/base.html' %}
+
+{% block title %}{{ sneaker.brand }} {{ sneaker.model }}{% endblock %}
+
+{% block content %}
+    <h1>{{ sneaker.brand }} {{ sneaker.model }}</h1>
+    {% if sneaker.image %}
+        <img src="{{ sneaker.image.url }}" alt="{{ sneaker.brand }} {{ sneaker.model }}" style="max-width: 300px;">
+    {% endif %}
+    <p><strong>Precio:</strong> ${{ sneaker.price }}</p>
+    <p><strong>Tallas disponibles:</strong> {{ sizes|join:", " }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="size">Selecciona talla:</label>
+        <select name="size" required>
+            <option value="">-- Selecciona --</option>
+            {% for size in sizes %}
+                <option value="{{ size }}">{{ size }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" formaction="{% url 'add_to_cart' sneaker.id %}">Comprar</button>
+    </form>
+
+    <a href="{% url 'home' %}">Volver al catálogo</a>
+{% endblock %}
